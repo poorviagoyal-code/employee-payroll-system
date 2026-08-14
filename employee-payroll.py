@@ -31,6 +31,14 @@ class Employee:
     tax = gross_salary * 0.10
     return tax
     
+  def calculate_net_salary(self):
+    """Calculate the employee's net salary."""
+    gross_salary = (
+      self.basic_salary + self.calculate_allowance()
+    )
+    tax = self.calculate_tax()
+    return gross_salary - tax
+    
   def display(self):
     """Display employee information."""
     allowance = self.calculate_allowance()
@@ -215,7 +223,7 @@ class PayrollSystem:
       f"Basic Salary ({employee.basic_salary}): "
     ).strip()
     
-    if anme:
+    if name:
       employee.name = name
       
     if department:
@@ -287,7 +295,7 @@ class PayrollSystem:
       return
       
     total_basic_salary = sum(
-      employee.baisc_salary
+      employee.basic_salary
       for employee in self.employees
     )
     
@@ -296,7 +304,7 @@ class PayrollSystem:
       for employee in self.employees
     )
     
-    averag_salary = total_basic_salary / len(self.employees)
+    average_salary = total_basic_salary / len(self.employees)
     
     departments = {
       employee.department
@@ -360,6 +368,218 @@ def main():
 
 if __name__ == "__main__":
   main()
+
+""" Output:
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 2
+No employee records found.
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 1
+Enter employee ID: 343
+Enter employee name: Poorvi Goyal
+Enter department: IT
+Enter designation: Vice President
+Enter basic salary: 300000
+Employee added successfully.
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 1
+Enter employee ID: 342
+Enter employee name: XYZ
+Enter department: Sales
+Enter designation: Senior Manager
+Enter basic salary: 100000
+Employee added successfully.
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 1
+Enter employee ID: 356
+Enter employee name: Amit Goyal
+Enter department: President
+Enter designation: President
+Enter basic salary: 400000
+Employee added successfully.
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 2
+
+=== Employee Records ===
+Employee ID: 343
+Name: Poorvi Goyal
+Department: IT
+Designation: Vice President
+Basic Salary: 300000.00
+Allowance: 60000.00
+Tax: 36000.00
+Net Salary: 324000.00
+----------------------------------------
+Employee ID: 342
+Name: XYZ
+Department: Sales
+Designation: Senior Manager
+Basic Salary: 100000.00
+Allowance: 20000.00
+Tax: 12000.00
+Net Salary: 108000.00
+----------------------------------------
+Employee ID: 356
+Name: Amit Goyal
+Department: President
+Designation: President
+Basic Salary: 400000.00
+Allowance: 80000.00
+Tax: 48000.00
+Net Salary: 432000.00
+----------------------------------------
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 3
+Enter employee ID or name: 343
+Employee ID: 343
+Name: Poorvi Goyal
+Department: IT
+Designation: Vice President
+Basic Salary: 300000.00
+Allowance: 60000.00
+Tax: 36000.00
+Net Salary: 324000.00
+----------------------------------------
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 4
+Enter employee ID to update: 356
+Press Enter to keep the existing value.
+Name (Amit Goyal): 
+Department (President): HR
+Designation (President): 
+Basic Salary (400000.0):
+Employee updated successfully.
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 5
+Enter employee ID to delete: 342
+Employee deleted successfullt.
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 6
+Enter employee ID: 343
+
+========== SALARY SLIP ==========
+Employee ID: 343
+Name: Poorvi Goyal
+Department: IT
+Designation: Vice President
+----------------------------------
+Basic Salary: 300000.00
+Allowance: 60000.00
+Tax: 36000.00
+Net Salary: 324000.00
+==================================
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 7
+
+========== PAYROLL SUMMARY ==========
+Total Employees: 2
+Total Basic Salary: 700000.00
+Total Net Salary: 756000.00
+Average Basic Salary: 350000.00
+Departments:HR, IT
+===========================================
+
+=== Employee Payroll System ===
+1. Add Employee
+2. View All Employees
+3. Search Employee
+4. Update Employee
+5. Delete Employee
+6. Generate Salary Slip
+7. Payroll Summary
+8. Exit
+Enter your choice: 8
+Thank you for using the Payroll System!
+"""
 
 
         
